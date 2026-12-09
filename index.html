@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abdul Wasay — 3D Web Design &amp; Experience</title>
+    <meta
+      name="description"
+      content="Abdul Wasay — Interactive 3D WebGL design &amp; spatial web experiences."
+    />
+    <link rel="icon" type="image/png" href="/assets/branding/aw-logo-original.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Inter:wght@400;500&family=Kantumruy+Pro:ital,wght@0,300;0,400;1,300&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader" aria-live="polite">
+      <div class="preloader-inner">
+        <div class="preloader-ring" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="64" height="64">
+            <circle class="ring-track" cx="32" cy="32" r="28" />
+            <circle id="loader-arc" class="ring-progress" cx="32" cy="32" r="28" />
+          </svg>
+          <span id="loader-percent" class="loader-percent">0%</span>
+        </div>
+        <p class="preloader-label">Preparing the descent</p>
+      </div>
+      <div class="preloader-foot">Abdul Wasay</div>
+    </div>
+
+    <!-- WebGL Canvas -->
+    <canvas id="webgl" aria-label="Interactive 3D obsidian cavern scene"></canvas>
+
+    <!-- Fixed Header Chrome (quiet, restrained) -->
+    <header class="site-header">
+      <a href="#hero" class="brand-mark" aria-label="Abdul Wasay home">
+        <img src="/assets/branding/aw-logo-light.png" alt="Abdul Wasay" width="76" height="38" />
+      </a>
+
+      <div class="header-controls">
+        <button
+          id="audio-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="Toggle ambient audio"
+          aria-pressed="false"
+        >
+          <svg id="icon-audio-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <line x1="22" y1="9" x2="16" y2="15" />
+            <line x1="16" y1="9" x2="22" y2="15" />
+          </svg>
+          <svg id="icon-audio-on" class="hidden" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 5L6 9H2v6h4l5 4V5z" />
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+          </svg>
+        </button>
+
+        <button
+          id="menu-toggle"
+          class="menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="menu-overlay"
+        >
+          <span>Menu</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="4" y1="9" x2="20" y2="9" />
+            <line x1="4" y1="15" x2="20" y2="15" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Minimal Luxury Scroll Indicator -->
+    <aside class="scroll-rail" aria-hidden="true">
+      <div class="scroll-track">
+        <div id="scroll-thumb" class="scroll-thumb"></div>
+      </div>
+    </aside>
+
+    <!-- Fullscreen Menu Overlay -->
+    <div id="menu-overlay" class="menu-overlay" aria-hidden="true">
+      <div class="menu-topbar">
+        <img src="/assets/branding/aw-logo-light.png" alt="Abdul Wasay" class="menu-brand-logo" />
+        <button id="menu-close" class="menu-btn" type="button" aria-label="Close menu">
+          <span>Close</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="menu-nav" aria-label="Sections">
+        <a href="#hero" class="menu-link" data-scroll-target="0">
+          <span class="menu-num">01</span>
+          <span class="menu-title">Surface</span>
+        </a>
+        <a href="#spatial" class="menu-link" data-scroll-target="0.24">
+          <span class="menu-num">02</span>
+          <span class="menu-title">Spatial UX</span>
+        </a>
+        <a href="#immersion" class="menu-link" data-scroll-target="0.48">
+          <span class="menu-num">03</span>
+          <span class="menu-title">Immersion</span>
+        </a>
+        <a href="#creativity" class="menu-link" data-scroll-target="0.72">
+          <span class="menu-num">04</span>
+          <span class="menu-title">Creativity</span>
+        </a>
+        <a href="#finale" class="menu-link" data-scroll-target="1">
+          <span class="menu-num">05</span>
+          <span class="menu-title">The Cavern</span>
+        </a>
+      </nav>
+
+      <div class="menu-footer">
+        <p class="menu-cta-heading">Build in three dimensions</p>
+        <a href="#finale" class="primary-btn" data-scroll-target="1">
+          <span>Explore the cavern</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="7" y1="17" x2="17" y2="7" />
+            <polyline points="7 7 17 7 17 17" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll Choreography Container (500dvh) -->
+    <main id="scroll-root" class="scroll-root">
+      <!-- 01. Hero (0%) -->
+      <section id="hero" class="story-section section-hero" data-section="0">
+        <div class="hero-bottom">
+          <div class="hero-left reveal is-visible">
+            <h1 class="hero-subtitle">3D Web Design &amp; Experience</h1>
+          </div>
+          <div class="hero-right reveal is-visible">
+            <span class="scroll-cue">Scroll to go under</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02. Spatial UX (~25%) -->
+      <section id="spatial" class="story-section section-left" data-section="1">
+        <div class="copy-block reveal">
+          <h2 class="section-heading">Spatial UX</h2>
+          <p class="section-body">
+            No longer constrained by flat grids and static blocks. Three-dimensional space becomes
+            the canvas where depth, light, and motion guide attention naturally.
+          </p>
+        </div>
+      </section>
+
+      <!-- 03. Immersion (~50%) -->
+      <section id="immersion" class="story-section section-right" data-section="2">
+        <div class="copy-block reveal">
+          <h2 class="section-heading">Immersion</h2>
+          <p class="section-body">
+            Physical materials, reflective surfaces, and spatial sound create a tactile sense of
+            presence that holds focus far beyond a flat page.
+          </p>
+        </div>
+      </section>
+
+      <!-- 04. Creativity (~75%) -->
+      <section id="creativity" class="story-section section-left" data-section="3">
+        <div class="copy-block reveal">
+          <h2 class="section-heading">Creativity</h2>
+          <p class="section-body">
+            Craft multi-dimensional stories in real time—blending sculptural geometry, custom
+            shaders, and choreographed camera movement in the browser.
+          </p>
+        </div>
+      </section>
+
+      <!-- 05. Cavern Finale (~100%) -->
+      <section id="finale" class="story-section section-finale" data-section="4">
+        <div class="finale-top reveal">
+          <h2 class="finale-heading">The web is more than a flat page</h2>
+        </div>
+
+        <div class="finale-bottom">
+          <a href="#hero" class="promo-card reveal" data-scroll-target="0">
+            <img
+              src="/assets/banners/promo-banner.png"
+              alt="The Drop 3D interactive showcase"
+              class="promo-img"
+              loading="lazy"
+            />
+            <div class="promo-meta">
+              <span class="promo-title">Return to surface</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="7" y1="17" x2="17" y2="7" />
+                <polyline points="7 7 17 7 17 17" />
+              </svg>
+            </div>
+          </a>
+
+          <div class="finale-credit reveal">
+            <span>Abdul Wasay</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pre-Footer CTA -->
+      <section class="pre-footer" aria-label="Call to action">
+        <div class="pre-footer-inner reveal">
+          <h2 class="pre-footer-heading">Ready to build beyond the flat page?</h2>
+          <a href="#hero" class="pre-footer-cta" data-scroll-target="0">
+            <span>Start the Descent</span>
+            <span class="cta-circle-icon" aria-hidden="true">
+              <svg viewBox="0 0 20 20" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="10" x2="16" y2="10" />
+                <polyline points="11 5 16 10 11 15" />
+              </svg>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Frosted Glass Footer over Live 3D Cavern -->
+      <footer class="site-footer" aria-label="Footer">
+        <div class="footer-top-rule" aria-hidden="true"></div>
+
+        <div class="footer-main">
+          <div class="footer-brand-col">
+            <a href="#hero" class="footer-logo" data-scroll-target="0" aria-label="Abdul Wasay home">
+              <img src="/assets/branding/aw-logo-light.png" alt="Abdul Wasay" class="footer-logo-img" />
+            </a>
+            <p class="footer-statement">
+              Craft your next spatial web experience with Abdul Wasay.
+              <a href="mailto:itswasay125@gmail.com" class="footer-inline-mail">itswasay125@gmail.com</a>
+            </p>
+          </div>
+
+          <div class="footer-nav-cols">
+            <div class="footer-col">
+              <h3 class="footer-col-heading">Discover</h3>
+              <ul class="footer-links">
+                <li><a href="#hero" data-scroll-target="0">Surface</a></li>
+                <li><a href="#spatial" data-scroll-target="0.22">Spatial UX</a></li>
+                <li><a href="#immersion" data-scroll-target="0.44">Immersion</a></li>
+                <li><a href="#creativity" data-scroll-target="0.66">Creativity</a></li>
+                <li><a href="#finale" data-scroll-target="0.86">The Cavern</a></li>
+              </ul>
+            </div>
+
+            <div class="footer-col">
+              <h3 class="footer-col-heading">Socials</h3>
+              <ul class="footer-links">
+                <li><a href="https://x.com" target="_blank" rel="noreferrer">X</a></li>
+                <li><a href="https://instagram.com" target="_blank" rel="noreferrer">Instagram</a></li>
+                <li><a href="https://linkedin.com" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <div class="footer-divider" aria-hidden="true"></div>
+          <div class="footer-bottom-row">
+            <p class="footer-copy">&copy; 2026 Abdul Wasay. All rights reserved.</p>
+            <a href="mailto:itswasay125@gmail.com" class="footer-email">itswasay125@gmail.com</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

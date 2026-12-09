@@ -1,0 +1,102 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+  pull_request:
+    branches: [main, master]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+  workflow_dispatch:
+    inputs:
+      ref_to_deploy:
+        description: "Optional Git tag or commit SHA to deploy/rollback (leave empty for latest)"
+        required: false
+        default: ""
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ====================================================
+  # 1. QUALITY GATES & PRODUCTION BUILD (CI)
+  # ====================================================
+  ci:
+    name: Build & Security Audit
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.ref_to_deploy || github.sha }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: "npm"
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Production Build
+        run: npm run build
+
+      - name: Security Audit (Non-Blocking Report)
+        continue-on-error: true
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: production-dist
+          path: dist
+          retention-days: 7
+
+  # ====================================================
+  # 2. SMART CD: Auto-Deploy to cPanel / Shared Hosting FTP (If FTP_SERVER Secret Exists)
+  # (If hosted on Vercel/Netlify, skips cleanly in 1s with Green status)
+  # ====================================================
+  cd-deploy:
+    name: Production Deploy
+    needs: ci
+    if: >-
+      (github.event_name == 'push' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/master')) ||
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Detect Deployment Target Secrets
+        id: target
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+        run: |
+          if [ -n "$FTP_SERVER" ]; then
+            echo "ftp=true" >> $GITHUB_OUTPUT
+          else
+            echo "ftp=false" >> $GITHUB_OUTPUT
+            echo "No FTP_SERVER secret configured — Vercel/Netlify Git deploy or CI-only mode active."
+          fi
+
+      - name: Download Production Build
+        if: steps.target.outputs.ftp == 'true'
+        uses: actions/download-artifact@v4
+        with:
+          name: production-dist
+          path: ./dist
+
+      - name: Deploy to cPanel / Shared Hosting (FTP)
+        if: steps.target.outputs.ftp == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./dist/
+          server-dir: ${{ secrets.FTP_SERVER_DIR || './public_html/' }}

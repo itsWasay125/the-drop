@@ -1,0 +1,188 @@
+[
+  {
+    "path": "ANTIGRAVITY-PROMPT.txt",
+    "bytes": 2727,
+    "sha256": "7892bcd03a40f798901762e6e26567bb5a047cdf0e91e937cf719a28cdb5b3a3"
+  },
+  {
+    "path": "README.md",
+    "bytes": 1550,
+    "sha256": "46fed677a65df2767097535f5cd7e0030c58c6d3e3c787d89d1bd3913956057f"
+  },
+  {
+    "path": "audio/cinematic-transition.mp3",
+    "bytes": 61170,
+    "sha256": "e0474c6ebf7bc1a8f1fc0cb7f54398e1a6f1762de06ebbb470b241ef969513ca",
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "3.030204"
+      }
+    }
+  },
+  {
+    "path": "audio/dark-ambient.mp3",
+    "bytes": 481219,
+    "sha256": "d3359fbbc6434a40e7b32c7e8bee3c744b7c8ffbac4d213dd831fe6af1026995",
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "24.032653"
+      }
+    }
+  },
+  {
+    "path": "audio/dark-ambient.wav",
+    "bytes": 4233644,
+    "sha256": "5955743551e07e164ed7f8c730fc5f2737720ff18ab99b1975d6ce2615e426c6",
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "pcm_s16le",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "24.000000"
+      }
+    }
+  },
+  {
+    "path": "audio/water-ripple.mp3",
+    "bytes": 161480,
+    "sha256": "53f41bac3689c45daa806b686b179f57e8990be35aeb7cb00c24d71e15621d03",
+    "audio": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "mp3",
+          "sample_rate": "44100",
+          "channels": 2
+        }
+      ],
+      "format": {
+        "duration": "8.045714"
+      }
+    }
+  },
+  {
+    "path": "banners/promo-banner.png",
+    "bytes": 134475,
+    "sha256": "554d530bf727b33e0e29cbcafff72db65ae3e13212ad5766838ba611b635bf2d",
+    "size": [
+      1920,
+      1080
+    ],
+    "mode": "RGB"
+  },
+  {
+    "path": "branding/hero-logo.png",
+    "bytes": 134611,
+    "sha256": "4eff88d9240288abb68c6b49992897d14dd2fdd5010509b4f6076954abf24563",
+    "size": [
+      4000,
+      2000
+    ],
+    "mode": "RGBA"
+  },
+  {
+    "path": "branding/hero-logo.svg",
+    "bytes": 4228,
+    "sha256": "0d5b5f97f2a399020ce298eb8195da4111b143d1edcdde5204611fe140096279"
+  },
+  {
+    "path": "environment/obsidian-studio-1k.exr",
+    "bytes": 3497738,
+    "sha256": "036147485d4d721ca7e638878c73865c54b2256cb23a9dde1997e4efcdebc67f",
+    "size": [
+      1024,
+      512
+    ],
+    "max_linear": 12.00861644744873
+  },
+  {
+    "path": "models/ADD-GLB-FILES.txt",
+    "bytes": 229,
+    "sha256": "426e7ee5a4013afac9877335f3008f819a900d0ef76f880db1bf0d59df8daa48"
+  },
+  {
+    "path": "references/hand-reference.png",
+    "bytes": 1567359,
+    "sha256": "657b38ae342b4666325e1d0cfb6f368a5a1725dc33b02bedb648d33a088b5d01",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB"
+  },
+  {
+    "path": "references/rock-reference.png",
+    "bytes": 2253327,
+    "sha256": "d21464684f9ec9bfe61f3998ac5115553a802515fb9a3c133bf5b6966f54b722",
+    "size": [
+      1254,
+      1254
+    ],
+    "mode": "RGB"
+  },
+  {
+    "path": "textures/iridescent-emissive.png",
+    "bytes": 1030411,
+    "sha256": "3bbe91fd1eab90bdffe901c1e47ce5149a45d160b6f7a25d6079878608ff7222",
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  {
+    "path": "textures/obsidian-normal.png",
+    "bytes": 1346371,
+    "sha256": "8db4a02f0c3f3b39dff1be3b042c270dc16731e960ad58a37d2978fb71da1fb0",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "RGB"
+  },
+  {
+    "path": "textures/obsidian-roughness.png",
+    "bytes": 352845,
+    "sha256": "4df943b28171ff85a5056d0ad1753818126c7c8f3e5ed477ba99138975141fa1",
+    "size": [
+      1024,
+      1024
+    ],
+    "mode": "L"
+  },
+  {
+    "path": "textures/water-normal.png",
+    "bytes": 1350999,
+    "sha256": "176777e65c915aad8f126741159ad4c7e00ebab0d1c9dacca3092f874cb518ef",
+    "size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  }
+]
